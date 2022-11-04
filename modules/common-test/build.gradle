@@ -1,0 +1,12 @@
+apply from: "$rootDir/common_java_library.gradle"
+apply from: "$rootDir/maven_publish_java.gradle"
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+
+    api "junit:junit:$rootProject.ext.vJunit"
+    api "org.jetbrains.kotlinx:kotlinx-coroutines-test:$rootProject.ext.vKotlinCoroutines"
+    api "org.json:json:$rootProject.ext.vOrgGson"
+    api "org.mockito:mockito-core:$rootProject.ext.vMockito"
+    api "org.mockito:mockito-inline:$rootProject.ext.vMockitoInline"
+}

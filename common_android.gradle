@@ -1,0 +1,51 @@
+android {
+
+    namespace = "${rootProject.ext.build_versions.group_id}.${project.displayName.replace("project ':", "").replace(":", ".").replace("-", "_").replace("'", "")}"
+    testNamespace = "${namespace}.test"
+
+    compileSdk = rootProject.ext.build_versions.compile_sdk
+    buildToolsVersion = rootProject.ext.build_versions.build_tools
+    ndkVersion = rootProject.ext.build_versions.ndk
+
+    defaultConfig {
+        minSdk rootProject.ext.build_versions.min_sdk
+        targetSdk rootProject.ext.build_versions.target_sdk
+        versionCode rootProject.ext.build_versions.code
+        versionName rootProject.ext.build_versions.name
+
+        testInstrumentationRunner "runner.AndroidJUnitRunner"
+
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+
+    testImplementation project(":modules:common-test")
+
+    androidTestImplementation "androidx.test.espresso:espresso-core:$rootProject.ext.vAndroidxTestEspresso"
+    androidTestImplementation "androidx.test.ext:junit-ktx:$rootProject.ext.vAndroidxTestExtJunit"
+    androidTestImplementation "androidx.test:rules:$rootProject.ext.vAndroidxTestRules"
+
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:$rootProject.ext.vDesugarJDKLibs"
+}

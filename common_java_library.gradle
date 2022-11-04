@@ -1,0 +1,13 @@
+apply plugin: "java-library"
+apply plugin: "kotlin"
+
+apply from: "$rootDir/code_coverage_java.gradle"
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+dependencies {
+    testImplementation project(":modules:common-test")
+}

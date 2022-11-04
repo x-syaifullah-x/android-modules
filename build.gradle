@@ -1,0 +1,200 @@
+buildscript {
+
+    apply from: "versions.gradle"
+
+    addRepos(repositories)
+
+    subprojects {
+        project.configurations.configureEach {
+            resolutionStrategy.eachDependency { details ->
+                if (details.requested.group == "androidx.activity") {
+                    if ("${details.requested}".contains("androidx.activity:activity:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxActivity"
+                    }
+                    if ("${details.requested}".contains("androidx.activity:activity-ktx:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxActivity"
+                    }
+                }
+                if (details.requested.group == "androidx.annotation") {
+                    if ("${details.requested}".contains("androidx.annotation:annotation:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxAnnotation"
+                    }
+                    if ("${details.requested}".contains("androidx.annotation:annotation-experimental:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxAnnotationExperimental"
+                    }
+                }
+                if (details.requested.group == "androidx.appcompat") {
+                    details.useVersion "$rootProject.ext.vAndroidxAppCompat"
+                }
+                if (details.requested.group == "androidx.arch.core") {
+                    details.useVersion "$rootProject.ext.vAndroidxArchCore"
+                }
+                if (details.requested.group == "androidx.collection") {
+                    details.useVersion "$rootProject.ext.vAndroidxCollection"
+                }
+                if (details.requested.group == "androidx.concurrent") {
+                    details.useVersion "$rootProject.ext.vAndroidxConcurrent"
+                }
+                if (details.requested.group == "androidx.constraintlayout") {
+                    if ("${details.requested}".contains("androidx.constraintlayout:constraintlayout:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxConstrainLayout"
+                    }
+                }
+                if (details.requested.group == "androidx.coordinatorlayout") {
+                    details.useVersion "$rootProject.ext.vAndroidxCoordinatorLayout"
+                }
+                if (details.requested.group == "androidx.core") {
+                    if ("${details.requested}".contains("androidx.core:core-viewtree:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxCoreViewTree"
+                    } else {
+                        details.useVersion "$rootProject.ext.vAndroidxCore"
+                    }
+                }
+                if (details.requested.group == "androidx.cursoradapter") {
+                    details.useVersion "$rootProject.ext.vAndroidxCursorAdapter"
+                }
+                if (details.requested.group == "androidx.customview") {
+                    if ("${details.requested}".contains("androidx.customview:customview:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxCustomview"
+                    }
+                    if ("${details.requested}".contains("androidx.customview:customview-poolingcontainer:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxCustomviewPoolingContainer"
+                    }
+                }
+                if (details.requested.group == "androidx.documentfile") {
+                    details.useVersion "$rootProject.ext.vAndroidxDocumentFile"
+                }
+                if (details.requested.group == "androidx.drawerlayout") {
+                    details.useVersion "$rootProject.ext.vAndroidxDrawerLayout"
+                }
+                if (details.requested.group == "androidx.dynamicanimation") {
+                    details.useVersion "$rootProject.ext.vAndroidxDynamicanimation"
+                }
+                if (details.requested.group == "androidx.fragment") {
+                    details.useVersion "$rootProject.ext.vAndroidxFragment"
+                }
+                if (details.requested.group == "androidx.interpolator") {
+                    details.useVersion "$rootProject.ext.vAndroidxInterpolator"
+                }
+                if (details.requested.group == "androidx.legacy") {
+                    details.useVersion "$rootProject.ext.vAndroidxLegacy"
+                }
+                if (details.requested.group == "androidx.lifecycle") {
+                    details.useVersion "$rootProject.ext.vAndroidxLifecycle"
+                }
+                if (details.requested.group == "androidx.loader") {
+                    details.useVersion "$rootProject.ext.vAndroidxLoader"
+                }
+                if (details.requested.group == "androidx.localbroadcastmanager") {
+                    details.useVersion "$rootProject.ext.vAndroidxLocalbroadcastmanager"
+                }
+                if (details.requested.group == "androidx.print") {
+                    details.useVersion "$rootProject.ext.vAndroidxPrint"
+                }
+                if (details.requested.group == "androidx.recyclerview") {
+                    if ("${details.requested}".contains("androidx.recyclerview:recyclerview:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxRecyclerview"
+                    }
+                }
+                if (details.requested.group == "androidx.resourceinspection") {
+                    details.useVersion "$rootProject.ext.vAndroidxResourceinspection"
+                }
+                if (details.requested.group == "androidx.room") {
+                    details.useVersion "$rootProject.ext.vAndroidxRoom"
+                }
+                if (details.requested.group == "androidx.savedstate") {
+                    details.useVersion "$rootProject.ext.vAndroidxSavedstate"
+                }
+                if (details.requested.group == "androidx.sqlite") {
+                    details.useVersion "$rootProject.ext.vAndroidxSqlite"
+                }
+                if (details.requested.group == "androidx.test") {
+                    if ("${details.requested}".contains("androidx.test:annotation:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxTestAnnotaion"
+                    }
+                    if ("${details.requested}".contains("androidx.test:core:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxTestCore"
+                    }
+                    if ("${details.requested}".contains("androidx.test:monitor:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxTestMonitor"
+                    }
+                    if ("${details.requested}".contains("androidx.test:rules:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxTestRules"
+                    }
+                    if ("${details.requested}".contains("androidx.test:runner:")) {
+                        details.useVersion "$rootProject.ext.vAndroidxTestRunner"
+                    }
+                }
+                if (details.requested.group == "androidx.tracing") {
+                    details.useVersion "$rootProject.ext.vAndroidxTracing"
+                }
+                if (details.requested.group == "androidx.transition") {
+                    details.useVersion "$rootProject.ext.vAndroidxTransition"
+                }
+                if (details.requested.group == "androidx.vectordrawable") {
+                    details.useVersion "$rootProject.ext.vAndroidxVectorDrawable"
+                }
+                if (details.requested.group == "androidx.versionedparcelable") {
+                    details.useVersion "$rootProject.ext.vAndroidxVersionedparcelable"
+                }
+                if (details.requested.group == "androidx.viewpager") {
+                    details.useVersion "$rootProject.ext.vAndroidxViewPager"
+                }
+                if (details.requested.group == "androidx.viewpager2") {
+                    details.useVersion "$rootProject.ext.vAndroidxViewPager2"
+                }
+                if (details.requested.group == "junit") {
+                    details.useVersion "$rootProject.ext.vJunit"
+                }
+                if (details.requested.group == "org.jetbrains.kotlin") {
+                    if ("${details.requested}".contains("kotlin-stdlib")) {
+                        details.useVersion "$rootProject.ext.vKotlin"
+                    }
+                }
+                if (details.requested.group == "org.jetbrains.kotlinx") {
+                    if ("${details.requested}".contains("kotlinx-coroutines-")) {
+                        details.useVersion "$rootProject.ext.vKotlinCoroutines"
+                    }
+                }
+                if (details.requested.group == "com.google.android.gms") {
+                    if ("${details.requested}".contains("play-services-base")) {
+                        details.useVersion "$rootProject.ext.vComGoogleAndroidGmsPlayServicesBase"
+                    }
+                    if ("${details.requested}".contains("play-services-basement")) {
+                        details.useVersion "$rootProject.ext.vComGoogleAndroidGmsPlayServicesBasement"
+                    }
+                    if ("${details.requested}".contains("play-services-tasks")) {
+                        details.useVersion "$rootProject.ext.vComGoogleAndroidGmsPlayServicesTasks"
+                    }
+                }
+                if (details.requested.group == "com.google.android.datatransport") {
+                    if ("${details.requested}".contains("transport-api")) {
+                        details.useVersion "$rootProject.ext.vComGoogleAndroidDatatransportApi"
+                    }
+                    if ("${details.requested}".contains("play-services-tasks")) {
+                        details.useVersion "$rootProject.ext.vComGoogleAndroidGmsPlayServicesTasks"
+                    }
+                }
+                if (details.requested.group == "com.google.code.findbugs") {
+                    if ("${details.requested}".contains("jsr305")) {
+                        details.useVersion "$rootProject.ext.vComGoogleCodeFindbugsJsr305"
+                    }
+                }
+                if (details.requested.group == "com.google.errorprone") {
+                    if ("${details.requested}".contains("error_prone_annotations")) {
+                        details.useVersion "$rootProject.ext.vComGoogleErrorProneAnnotations"
+                    }
+                }
+                if (details.requested.group == "org.jetbrains") {
+                    if ("${details.requested}".contains("annotations")) {
+                        details.useVersion "$rootProject.ext.vOrgJetbrainsAnnotations"
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    it.delete rootProject.layout.buildDirectory
+}

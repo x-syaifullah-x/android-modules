@@ -1,0 +1,26 @@
+apply from: "$rootDir/common_android_library.gradle"
+apply from: "$rootDir/maven_publish_android.gradle"
+
+android {
+
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+
+    implementation project(":modules:auth:auth-domain")
+    api project(":modules:common-android")
+    implementation project(":modules:google-sign")
+
+    api "androidx.activity:activity-ktx:$rootProject.ext.vAndroidxActivity"
+    api "androidx.appcompat:appcompat:$rootProject.ext.vAndroidxAppCompat"
+    api "androidx.lifecycle:lifecycle-livedata-ktx:$rootProject.ext.vAndroidxLifecycle"
+    api "androidx.lifecycle:lifecycle-runtime-ktx:$rootProject.ext.vAndroidxLifecycle"
+    api "androidx.lifecycle:lifecycle-viewmodel:$rootProject.ext.vAndroidxLifecycle"
+    api "androidx.lifecycle:lifecycle-viewmodel-ktx:$rootProject.ext.vAndroidxLifecycle"
+    api "com.google.android.material:material:$rootProject.ext.vMaterial"
+    api "com.google.android.gms:play-services-auth:$rootProject.ext.vComGoogleAndroidGmsPlayServicesAuth"
+}
